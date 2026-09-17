@@ -1,0 +1,51 @@
+/* ============================================================
+   EXPERIENCE.CSS — timeline section only
+   ============================================================ */
+
+.experience{ padding:100px 0; }
+.timeline{
+  max-width:840px; margin:56px auto 0; padding:0 28px;
+  position:relative;
+}
+.timeline::before{
+  content:''; position:absolute; left:34px; top:6px; bottom:6px; width:2px;
+  background:linear-gradient(var(--border), var(--border));
+}
+.timeline__item{ position:relative; padding-left:70px; margin-bottom:36px; }
+.timeline__item:last-child{ margin-bottom:0; }
+
+.timeline__marker{
+  position:absolute; left:28px; top:8px; width:14px; height:14px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--text-faint); z-index:1;
+}
+.timeline__marker--active{
+  background:var(--amber); border-color:var(--amber);
+  box-shadow:0 0 0 5px var(--amber-soft);
+}
+
+.timeline__card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:26px 28px;
+}
+.timeline__card--highlight{ border-color:var(--amber-soft); box-shadow:var(--shadow-lg); }
+.timeline__meta{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+.timeline__dates{ font-family:var(--font-mono); font-size:0.78rem; color:var(--text-faint); }
+.timeline__role{ font-size:1.15rem; margin-bottom:4px; }
+.timeline__org{ font-size:0.88rem; color:var(--text-muted); margin-bottom:16px; }
+.timeline__list{ margin-bottom:18px; }
+.timeline__list li{
+  position:relative; padding-left:20px; margin-bottom:8px; font-size:0.9rem; color:var(--text-muted);
+}
+.timeline__list li::before{
+  content:''; position:absolute; left:0; top:8px; width:7px; height:7px; border-radius:2px; background:var(--teal);
+}
+.timeline__stack{ display:flex; flex-wrap:wrap; gap:8px; }
+.timeline__note{ font-size:0.84rem; color:var(--text-faint); font-family:var(--font-mono); }
+
+@media (max-width:600px){
+  .timeline{ padding-left:18px; padding-right:18px; }
+  .timeline::before{ left:24px; }
+  .timeline__marker{ left:18px; }
+  .timeline__item{ padding-left:48px; }
+  .timeline__card{ padding:20px; }
+}

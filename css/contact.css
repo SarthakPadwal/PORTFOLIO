@@ -1,0 +1,49 @@
+/* ============================================================
+   CONTACT.CSS — contact section only
+   ============================================================ */
+
+.contact{ padding:100px 0 60px; }
+.contact__grid{
+  max-width:var(--container); margin:50px auto 0; padding:0 28px;
+  display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:start;
+}
+
+.contact__headline{ font-size:clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom:16px; }
+.contact__text{ color:var(--text-muted); margin-bottom:30px; max-width:460px; }
+
+.contact__list{ display:flex; flex-direction:column; gap:4px; margin-bottom:28px; }
+.contact__row{
+  display:flex; align-items:center; gap:14px; padding:12px 10px; border-radius:var(--radius-sm);
+  transition:background var(--transition);
+}
+a.contact__row:hover{ background:var(--surface-2); }
+.contact__row--static{ cursor:default; }
+.contact__icon{
+  width:38px; height:38px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--surface-2); color:var(--teal); border:1px solid var(--border);
+}
+.contact__icon svg{ width:18px; height:18px; }
+.contact__label{ display:block; font-size:0.72rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.04em; }
+.contact__value{ display:block; font-size:0.94rem; font-weight:500; }
+.contact__social{ display:flex; gap:12px; flex-wrap:wrap; }
+
+.contact__form{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:36px; box-shadow:var(--shadow-lg);
+}
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.contact__form-note{
+  margin-top:16px; font-size:0.78rem; color:var(--text-faint); font-family:var(--font-mono); text-align:center;
+}
+
+@media (max-width:980px){
+  .contact__grid{ grid-template-columns:1fr; gap:44px; }
+}
+@media (max-width:600px){
+  .form-row{ grid-template-columns:1fr; gap:0; }
+  .contact__form{ padding:24px; }
+}
+@media (max-width:480px){
+  .contact__grid{ padding-left:18px; padding-right:18px; }
+}

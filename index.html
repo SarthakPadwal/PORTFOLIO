@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarthak Padwal — Full Stack &amp; Flutter Developer</title>
+<meta name="description" content="Sarthak Padwal — Full Stack Developer &amp; Flutter Developer. Founder of REFUEL, a live smart fuel &amp; charging station navigator.">
+
+<!-- Applies the saved theme instantly, before anything paints,
+     so the page never flashes light-then-dark (or vice versa).
+     Tiny and dependency-free on purpose — it has to run before
+     the partials/CSS below even start loading. -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('sp-portfolio-theme');
+      if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else if (!saved && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) { /* localStorage unavailable — default dark theme is fine */ }
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- CSS load order matters: base tokens first, then reusable
+     components, then one file per section. -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/skills.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/experience.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+<!-- Ambient background layer (grid + glows), sits behind everything -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--amber" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--teal" aria-hidden="true"></div>
+
+<!-- Each of these is swapped for the real section by includeHTML.js
+     at load time. See js/includeHTML.js for how. -->
+<div data-include="partials/nav.html"></div>
+
+<main id="top">
+  <div data-include="partials/home.html"></div>
+  <div data-include="partials/about.html"></div>
+  <div data-include="partials/skills.html"></div>
+  <div data-include="partials/projects.html"></div>
+  <div data-include="partials/experience.html"></div>
+  <div data-include="partials/contact.html"></div>
+</main>
+
+<div data-include="partials/footer.html"></div>
+
+<!-- includeHTML.js must load first — everything else waits for the
+     'partialsLoaded' event it fires once every section is in place. -->
+<script src="js/includeHTML.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/heroCard.js"></script>
+<script src="js/experienceTimeline.js"></script>
+<script src="js/contactForm.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
