@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarthak Padwal — Resume</title>
+  <meta name="description" content="Resume of Sarthak Padwal — Full Stack Developer & Flutter Developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0a0e17;
+      color: #e9edf6;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .pdf-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .pdf-toolbar {
+      height: 54px;
+      background: #121829;
+      border-bottom: 1px solid #232c45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .pdf-toolbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #e9edf6;
+    }
+    .pdf-toolbar__logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: #ff7a3d;
+    }
+    .pdf-toolbar__divider {
+      width: 1px;
+      height: 18px;
+      background: #232c45;
+    }
+    .pdf-toolbar__title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e9edf6;
+    }
+    .pdf-toolbar__badge {
+      font-size: 0.7rem;
+      font-family: monospace;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(47, 214, 196, 0.14);
+      color: #2fd6c4;
+      font-weight: 500;
+    }
+    .pdf-toolbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #93a0bd;
+      background: #171f34;
+      border: 1px solid #232c45;
+      transition: all 0.2s ease;
+    }
+    .pdf-btn:hover {
+      background: #232c45;
+      color: #e9edf6;
+    }
+    .pdf-btn--primary {
+      background: #ff7a3d;
+      color: #160a04;
+      border-color: #ff7a3d;
+      font-weight: 600;
+    }
+    .pdf-btn--primary:hover {
+      background: #ff905c;
+      color: #160a04;
+    }
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      height: calc(100% - 54px);
+      border: none;
+      background: #1a1e29;
+    }
+    @media (max-width: 640px) {
+      .pdf-toolbar__title { display: none; }
+      .pdf-toolbar__divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pdf-container">
+    <header class="pdf-toolbar">
+      <a href="index.html" class="pdf-toolbar__brand" title="Back to Portfolio">
+        <span class="pdf-toolbar__logo" style="font-family:monospace;font-size:1.05rem;"><span style="color:#ff7a3d">&lt;</span>SP<span style="color:#ff7a3d">/&gt;</span></span>
+        <span class="pdf-toolbar__divider"></span>
+        <span class="pdf-toolbar__title">Sarthak Padwal — Resume</span>
+        <span class="pdf-toolbar__badge">PDF Viewer</span>
+      </a>
+      <div class="pdf-toolbar__actions">
+        <a href="index.html" class="pdf-btn">← Portfolio</a>
+        <a href="assets/Sarthak_Padwal_Resume.pdf" download class="pdf-btn pdf-btn--primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download
+        </a>
+      </div>
+    </header>
+    <iframe class="pdf-frame" src="assets/Sarthak_Padwal_Resume.pdf#toolbar=1&navpanes=0" type="application/pdf"></iframe>
+  </div>
+</body>
+</html>

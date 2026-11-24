@@ -113,6 +113,10 @@ button{ font:inherit; cursor:pointer; border:none; background:none; color:inheri
 .reveal.is-visible{ opacity:1; transform:translateY(0); }
 .reveal--delay.is-visible{ transition-delay:0.12s; }
 
+/* Safeguard: Hero is above the fold, so it should never be trapped at opacity 0 */
+.hero .hero__content,
+.hero .hero__visual{ opacity:1; }
+
 /* Staggered reveal for items inside a grid: apply .reveal plus
    this modifier, and JS sets --i on each child (see reveal.js) */
 .reveal-stagger.is-visible{ transition-delay:calc(var(--i, 0) * 90ms); }

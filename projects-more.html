@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Archive — Sarthak Padwal</title>
+  <meta name="description"
+    content="Detailed showcase of projects built by Sarthak Padwal: DocIntel, REFUEL, Fleet Tracker Pro, Expense Tracker CLI, and Ayurveda E-Health.">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp-portfolio-theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (!saved && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <style>
+    .archive-header {
+      padding: 130px 28px 40px;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .archive-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      margin-bottom: 24px;
+      transition: transform var(--transition);
+    }
+
+    .archive-back:hover {
+      transform: translateX(-4px);
+    }
+
+    .archive-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      margin-bottom: 16px;
+    }
+
+    .archive-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .archive-list {
+      max-width: var(--container);
+      margin: 40px auto 100px;
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .archive-card:hover {
+      border-color: var(--text-faint);
+      transform: translateY(-2px);
+    }
+
+    .archive-card--latest {
+      border-color: rgba(47, 214, 196, 0.4);
+    }
+
+    .archive-card--latest::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+    }
+
+    .archive-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .archive-card__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .archive-card__num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-faint);
+    }
+
+    .archive-card__title {
+      font-size: 1.7rem;
+      color: var(--text);
+    }
+
+    .archive-card__tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .archive-card__desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      max-width: 880px;
+    }
+
+    .archive-card__features {
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px 24px;
+    }
+
+    .archive-card__features li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .archive-card__features li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--teal);
+    }
+
+    .archive-card__stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .archive-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .archive-card__links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .archive-card__note {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--text-faint);
+    }
+
+    @media (max-width: 768px) {
+      .archive-card {
+        padding: 26px;
+      }
+
+      .archive-header,
+      .archive-list {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .archive-card__title {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--amber" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--teal" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Sarthak Padwal — home">
+        <span class="nav__logo-bracket">&lt;</span>SP<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+      <nav class="nav__links">
+        <a href="index.html#projects" class="nav__link">← Back to Portfolio</a>
+        <a href="index.html#contact" class="nav__link">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="archive-header">
+      <a href="index.html#projects" class="archive-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back to Overview
+      </a>
+      <h1 class="archive-title">All Selected Projects</h1>
+      <p class="archive-sub">
+        A complete catalog of my production applications, smart navigation systems, and AI-powered extraction pipelines.
+      </p>
+    </section>
+
+    <div class="archive-list">
+
+      <!-- 1. DocIntel (Team Lead) -->
+      <article class="archive-card archive-card--latest" id="docintel">
+        <div class="archive-card__header">
+          <div class="archive-card__meta">
+            <span class="archive-card__num">01 — FEATURED PROJECT</span>
+            <h2 class="archive-card__title">DocIntel — Intelligent Document Analysis Platform</h2>
+          </div>
+          <div class="archive-card__tags">
+            <span class="tag tag--solid">Team Lead</span>
+            <span class="tag">AI / ML</span>
+            <span class="tag">NLP &amp; OCR</span>
+          </div>
+        </div>
+        <p class="archive-card__desc">
+          An end-to-end intelligent document processing system built for automated information extraction,
+          semantic search, and structured insights generation from complex enterprise PDFs, contracts, and scanned
+          forms.
+          Engineered with an asynchronous Python pipeline capable of processing multi-page documents with high
+          precision.
+        </p>
+        <ul class="archive-card__features">
+          <li>Multi-stage OCR pipeline preserving structural layout, tables, and bounding box coordinates</li>
+          <li>Semantic vector retrieval for instant contextual Q&amp;A with source citation indexing</li>
+          <li>Asynchronous batch ingestion pipeline handling high-volume PDF uploads via FastAPI</li>
+          <li>Automated entity recognition (NER) extracting dates, monetary values, organizations, and clauses</li>
+        </ul>
+        <div class="archive-card__stack">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PyMuPDF</span>
+          <span class="tag">NLP / OCR</span>
+          <span class="tag">Vector Database</span>
+          <span class="tag">Docker</span>
+          <span class="tag">REST API</span>
+        </div>
+        <div class="archive-card__footer">
+          <div class="archive-card__links">
+            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+              View on GitHub
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+          <span class="archive-card__note">Team Lead · AI Document Intelligence</span>
+        </div>
+      </article>
+
+      <!-- 2. REFUEL -->
+      <article class="archive-card" id="refuel">
+        <div class="archive-card__header">
+          <div class="archive-card__meta">
+            <span class="archive-card__num">02 — FLAGSHIP APPLICATION</span>
+            <h2 class="archive-card__title">REFUEL — Smart Fuel &amp; EV Charging Station Navigator</h2>
+          </div>
+          <div class="archive-card__tags">
+            <span class="tag tag--solid">Founder</span>
+            <span class="tag">Full Stack</span>
+            <span class="tag">Live</span>
+          </div>
+        </div>
+        <p class="archive-card__desc">
+          Cross-platform mobile application supporting 44,700+ petrol, diesel, CNG, and EV stations across India.
+          Features a proprietary real-time GPS crowd intelligence engine calculating dwell times and estimated queue
+          waits
+          so drivers avoid station congestion.
+        </p>
+        <ul class="archive-card__features">
+          <li>44,700+ stations integrated from OpenStreetMap, E-Amrit, and Open Charge Map</li>
+          <li>Custom crowd intelligence engine using GPS geofencing (50m/100m dual zones) &amp; heartbeat pings</li>
+          <li>33 production REST API endpoints across 7 modules deployed on Hostinger via FileZilla</li>
+          <li>Dual-path authentication (Email/Password + OTP), JWT session tokens, and bcrypt hashing</li>
+          <li>Field UAT tested at active fuel stations across Mumbai</li>
+        </ul>
+        <div class="archive-card__stack">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Riverpod</span>
+          <span class="tag">OpenStreetMap</span>
+          <span class="tag">JWT Auth</span>
+        </div>
+        <div class="archive-card__footer">
+          <div class="archive-card__links">
+            <a href="https://sarthakpadwal.github.io/REFUEL_Website/" target="_blank" rel="noopener"
+              class="btn btn--primary btn--sm">
+              Visit Live Website
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+          <span class="archive-card__note">Preparing for Google Play Store release</span>
+        </div>
+      </article>
+
+      <!-- 3. Fleet Tracker Pro (Fleet box) -->
+      <article class="archive-card" id="fleet-tracker">
+        <div class="archive-card__header">
+          <div class="archive-card__meta">
+            <span class="archive-card__num">03 — ENTERPRISE EMERGENCY RESPONSE</span>
+            <h2 class="archive-card__title">Fleet Tracker Pro — Fire Brigade Vehicle Telematics</h2>
+          </div>
+          <div class="archive-card__tags">
+            <span class="tag tag--solid">Confidential</span>
+            <span class="tag">Government / Telematics</span>
+          </div>
+        </div>
+        <p class="archive-card__desc">
+          Confidential GPS-based emergency response monitoring system engineered for Mumbai Fire Brigade operations.
+          Enables live location tracking, incident routing, vehicle status telemetry, and role-based operational
+          dashboards
+          for command staff and field drivers.
+        </p>
+        <ul class="archive-card__features">
+          <li>Sub-minute vehicle telemetry ingestion handling simultaneous active fire units</li>
+          <li>Role-based access control (RBAC) dashboards for dispatchers, officers, and vehicle drivers</li>
+          <li>Route history replay and emergency response time analytics</li>
+          <li>Secure backend APIs with transaction logging and failover reliability</li>
+        </ul>
+        <div class="archive-card__stack">
+          <span class="tag">Flutter</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">GPS Telematics</span>
+        </div>
+        <div class="archive-card__footer">
+          <span class="archive-card__note">Government-linked project — details kept high-level for
+            confidentiality.</span>
+        </div>
+      </article>
+
+      <!-- 4. Expense Tracker CLI -->
+      <article class="archive-card" id="expense-tracker">
+        <div class="archive-card__header">
+          <div class="archive-card__meta">
+            <span class="archive-card__num">04 — DATA &amp; TOOLING</span>
+            <h2 class="archive-card__title">Expense Tracker CLI — Personal Finance Analytics</h2>
+          </div>
+          <div class="archive-card__tags">
+            <span class="tag">Python</span>
+            <span class="tag">CLI Tool</span>
+            <span class="tag">Data Analytics</span>
+          </div>
+        </div>
+        <p class="archive-card__desc">
+          A command-line financial tool for logging, categorizing, and visually graphing personal spending habits.
+          Leverages Pandas for fast tabular filtering and Matplotlib for automated expense chart generation.
+        </p>
+        <ul class="archive-card__features">
+          <li>Interactive CLI commands for instant expense logging with category tagging</li>
+          <li>Automated monthly spending aggregations, category breakdowns, and budget threshold warnings</li>
+          <li>Graphical spending visualizer producing distribution pie charts and trend plots via Matplotlib</li>
+          <li>Local data persistence with structured CSV/JSON storage</li>
+        </ul>
+        <div class="archive-card__stack">
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Data Analysis</span>
+        </div>
+        <div class="archive-card__footer">
+          <div class="archive-card__links">
+            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" class="card-link">GitHub
+              Repository →</a>
+          </div>
+          <span class="archive-card__note">Open Source CLI Tool</span>
+        </div>
+      </article>
+
+      <!-- 5. Ayurveda E-Health -->
+      <article class="archive-card" id="ayurveda">
+        <div class="archive-card__header">
+          <div class="archive-card__meta">
+            <span class="archive-card__num">05 — WEB HEALTHCARE</span>
+            <h2 class="archive-card__title">Ayurveda E-Health — Medicinal Flora Knowledgebase</h2>
+          </div>
+          <div class="archive-card__tags">
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Accessible Web</span>
+          </div>
+        </div>
+        <p class="archive-card__desc">
+          A fully responsive web application detailing Ayurvedic medicinal herbs, preparation guidelines, therapeutic
+          properties, and freshness indicators. Designed with accessible mobile-first UX and fast client-side filtering.
+        </p>
+        <ul class="archive-card__features">
+          <li>Extensive catalog of traditional healing plants with scientific classifications and benefits</li>
+          <li>Fast client-side search and categorization by ailment and therapeutic use</li>
+          <li>Accessible semantic HTML5 layout tested for screen readers and touch devices</li>
+        </ul>
+        <div class="archive-card__stack">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+        </div>
+        <div class="archive-card__footer">
+          <div class="archive-card__links">
+            <a href="https://sarthakpadwal.github.io/Ayurveda/" target="_blank" rel="noopener" class="card-link">Live
+              Site →</a>
+            <a href="https://github.com/SarthakPadwal/Ayurveda" target="_blank" rel="noopener" class="card-link">GitHub
+              Repo →</a>
+          </div>
+          <span class="archive-card__note">Live on GitHub Pages</span>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo"><span class="nav__logo-bracket">&lt;</span>SP<span
+            class="nav__logo-bracket">/&gt;</span></a>
+        <p class="footer__tag">Full Stack &amp; Flutter Developer, building from Mumbai.</p>
+      </div>
+      <div class="footer__social">
+        <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.4 7.86 10.94.57.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.27 5.67.42.36.78 1.08.78 2.17v3.22c0 .3.21.66.8.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/sarthakpadwal" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z" />
+          </svg>
+        </a>
+        <a href="mailto:sarthakpadwal111@gmail.com" aria-label="Email">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16v16H4z" />
+            <path d="m4 6 8 7 8-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Sarthak Padwal. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+
+</html>

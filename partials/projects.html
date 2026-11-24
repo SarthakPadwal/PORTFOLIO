@@ -7,66 +7,180 @@
 
   <div class="projects__wrap">
 
-    <!-- Flagship: REFUEL -->
-    <article class="project-feature reveal">
-      <div class="project-feature__text">
-        <div class="project-feature__tags">
-          <span class="tag tag--solid">Founder</span>
-          <span class="tag">Full Stack</span>
-          <span class="tag">Live</span>
-        </div>
-        <h3 class="project-feature__title">REFUEL</h3>
-        <p class="project-feature__desc">
-          A cross-platform mobile app that helps drivers find nearby petrol, diesel, CNG, and EV
-          charging stations — with live crowd levels and estimated waiting time, so you know before
-          you queue. Built from scratch as the primary project of my SVTECHSHANT internship.
-        </p>
-        <ul class="project-feature__points">
-          <li>44,700+ stations integrated from OpenStreetMap, E-Amrit &amp; Open Charge Map</li>
-          <li>Custom GPS crowd-intelligence engine using dual geofencing &amp; intent confirmation</li>
-          <li>33 REST API endpoints across auth, stations, vehicles, crowd &amp; voting</li>
-          <li>Dual-path auth (email/password + OTP), JWT sessions, bcrypt hashing</li>
-        </ul>
-        <div class="project-feature__stack">
-          <span class="tag">Flutter</span>
-          <span class="tag">Dart</span>
-          <span class="tag">PHP</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Riverpod</span>
-          <span class="tag">OpenStreetMap</span>
-          <span class="tag">JWT</span>
-        </div>
-        <div class="project-feature__links">
-          <a href="https://sarthakpadwal.github.io/REFUEL_Website/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
-            Visit Website
-            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-          <span class="project-feature__note">Preparing for Google Play Store release</span>
-        </div>
-      </div>
-      <div class="project-feature__visual" aria-hidden="true">
-        <div class="phone-mock">
-          <div class="phone-mock__notch"></div>
-          <div class="phone-mock__screen">
-            <p class="phone-mock__label">REFUEL</p>
-            <p class="phone-mock__sub">Live Crowd Status</p>
-            <div class="phone-mock__row">
-              <div class="phone-mock__stat"><span>1</span>Vehicle at station</div>
-              <div class="phone-mock__stat"><span>13 min</span>Est. wait time</div>
+    <!-- Flagship Carousel: REFUEL & DocIntel (Auto-swipes every 8s) -->
+    <div class="projects-carousel" id="projectsCarousel">
+      <div class="projects-carousel__track">
+
+        <!-- Slide 1: REFUEL -->
+        <article class="project-feature projects-carousel__slide is-active" data-index="0">
+          <div class="project-feature__text">
+            <div class="project-feature__tags">
+              <span class="tag tag--solid">Founder</span>
+              <span class="tag">Full Stack</span>
+              <span class="tag">Live</span>
             </div>
-            <div class="phone-mock__bar"><div class="phone-mock__bar-fill"></div></div>
-            <p class="phone-mock__tag">Low — go right in</p>
+            <h3 class="project-feature__title">REFUEL</h3>
+            <p class="project-feature__desc">
+              A cross-platform mobile app that helps drivers find nearby petrol, diesel, CNG, and EV
+              charging stations — with live crowd levels and estimated waiting time, so you know before
+              you queue. Built from scratch as the primary project of my SVTECHSHANT internship.
+            </p>
+            <ul class="project-feature__points">
+              <li>44,700+ stations integrated from OpenStreetMap, E-Amrit &amp; Open Charge Map</li>
+              <li>Custom GPS crowd-intelligence engine using dual geofencing &amp; intent confirmation</li>
+              <li>33 REST API endpoints across auth, stations, vehicles, crowd &amp; voting</li>
+              <li>Dual-path auth (email/password + OTP), JWT sessions, bcrypt hashing</li>
+            </ul>
+            <div class="project-feature__stack">
+              <span class="tag">Flutter</span>
+              <span class="tag">Dart</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Riverpod</span>
+              <span class="tag">OpenStreetMap</span>
+              <span class="tag">JWT</span>
+            </div>
+            <div class="project-feature__links">
+              <a href="https://sarthakpadwal.github.io/REFUEL_Website/" target="_blank" rel="noopener"
+                class="btn btn--primary btn--sm">
+                Visit Website
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+              <span class="project-feature__note">Preparing for Google Play Store release</span>
+            </div>
           </div>
-        </div>
+          <div class="project-feature__visual" aria-hidden="true">
+            <div class="phone-mock">
+              <div class="phone-mock__notch"></div>
+              <div class="phone-mock__screen">
+                <p class="phone-mock__label">REFUEL</p>
+                <p class="phone-mock__sub">Live Crowd Status</p>
+                <div class="phone-mock__row">
+                  <div class="phone-mock__stat"><span>1</span>Vehicle at station</div>
+                  <div class="phone-mock__stat"><span>13 min</span>Est. wait time</div>
+                </div>
+                <div class="phone-mock__bar">
+                  <div class="phone-mock__bar-fill"></div>
+                </div>
+                <p class="phone-mock__tag">Low — go right in</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2: DocIntel -->
+        <article class="project-feature projects-carousel__slide" data-index="1">
+          <div class="project-feature__text">
+            <div class="project-feature__tags">
+              <span class="tag tag--solid">Team Lead</span>
+              <span class="tag">AI / ML</span>
+              <span class="tag">NLP &amp; OCR</span>
+            </div>
+            <h3 class="project-feature__title">DocIntel</h3>
+            <p class="project-feature__desc">
+              An intelligent document analysis and extraction system that automates information parsing,
+              semantic search, and summary generation across complex enterprise PDFs, contracts, and scanned forms.
+            </p>
+            <ul class="project-feature__points">
+              <li>Multi-format OCR &amp; text extraction pipeline processing multi-page PDFs, scans, and invoices</li>
+              <li>Semantic vector search and LLM-assisted question-answering with exact citation indexing</li>
+              <li>High-throughput asynchronous RESTful backend APIs for document ingestion and validation</li>
+              <li>Structured entity recognition, metadata tagging, and automated key-value pair extraction</li>
+            </ul>
+            <div class="project-feature__stack">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">NLP / OCR</span>
+              <span class="tag">PyMuPDF</span>
+              <span class="tag">Vector DB</span>
+              <span class="tag">REST API</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="project-feature__links">
+              <a href="projects-more.html#docintel" class="btn btn--primary btn--sm">
+                Explore DocIntel
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+              <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+                GitHub Repository
+              </a>
+            </div>
+          </div>
+          <div class="project-feature__visual" aria-hidden="true">
+            <div class="doc-mock">
+              <div class="doc-mock__bar">
+                <span class="code-card__dot code-card__dot--red"></span>
+                <span class="code-card__dot code-card__dot--yellow"></span>
+                <span class="code-card__dot code-card__dot--green"></span>
+                <span class="doc-mock__title">docintel_pipeline.py</span>
+              </div>
+              <div class="doc-mock__body">
+                <div class="doc-mock__head">
+                  <span class="doc-mock__file">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Enterprise_Spec.pdf
+                  </span>
+                  <span class="doc-mock__badge">Parsed ✓</span>
+                </div>
+                <div class="doc-mock__stats">
+                  <div class="doc-mock__stat"><span>99.4%</span>Confidence</div>
+                  <div class="doc-mock__stat"><span>0.32s</span>Latency</div>
+                </div>
+                <div class="doc-mock__logs">
+                  <div class="doc-mock__log-item"><span class="doc-mock__log-tag">[OCR]</span> 14 pages extracted</div>
+                  <div class="doc-mock__log-item"><span class="doc-mock__log-tag">[NER]</span> 28 key entities tagged
+                  </div>
+                  <div class="doc-mock__log-item"><span class="doc-mock__log-tag">[VECTOR]</span> 100% index match</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
-    </article>
+
+      <!-- Controls: Hidden timer (no seconds shown), sleek interactive dots + arrows -->
+      <div class="projects-carousel__nav">
+        <button class="projects-carousel__btn" id="carouselPrev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="projects-carousel__dots" id="carouselDots">
+          <button class="projects-carousel__dot is-active" data-slide="0" type="button"
+            aria-label="REFUEL project"></button>
+          <button class="projects-carousel__dot" data-slide="1" type="button" aria-label="DocIntel project"></button>
+        </div>
+        <button class="projects-carousel__btn" id="carouselNext" type="button" aria-label="Next project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
     <!-- Secondary project grid -->
     <div class="project-grid">
 
       <article class="project-card reveal">
         <div class="project-card__icon project-card__icon--restricted">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5Z"/><path d="M9 12l2 2 4-4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5Z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
         </div>
         <h3 class="project-card__title">Fleet Tracker Pro</h3>
         <p class="project-card__desc">
@@ -84,27 +198,11 @@
 
       <article class="project-card reveal">
         <div class="project-card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 5.5 6 11a6 6 0 0 1-12 0c0-5.5 6-11 6-11Z"/></svg>
-        </div>
-        <h3 class="project-card__title">Ayurveda E-Health</h3>
-        <p class="project-card__desc">
-          A fully responsive website showcasing Ayurvedic medicinal plants — herb details, nutrition
-          info, and freshness data — built with accessible, mobile-optimised UI.
-        </p>
-        <div class="project-card__stack">
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
-          <span class="tag">JavaScript</span>
-        </div>
-        <div class="project-card__links">
-          <a href="https://sarthakpadwal.github.io/Ayurveda/" target="_blank" rel="noopener" class="card-link">Live Site →</a>
-          <a href="https://github.com/SarthakPadwal/Ayurveda" target="_blank" rel="noopener" class="card-link">GitHub →</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m8 9 3 3-3 3M13 15h4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 4h16v16H4z" />
+            <path d="m8 9 3 3-3 3M13 15h4" />
+          </svg>
         </div>
         <h3 class="project-card__title">Expense Tracker CLI</h3>
         <p class="project-card__desc">
@@ -118,12 +216,40 @@
         </div>
       </article>
 
+      <article class="project-card reveal">
+        <div class="project-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2s6 5.5 6 11a6 6 0 0 1-12 0c0-5.5 6-11 6-11Z" />
+          </svg>
+        </div>
+        <h3 class="project-card__title">Ayurveda E-Health</h3>
+        <p class="project-card__desc">
+          A fully responsive website showcasing Ayurvedic medicinal plants — herb details, nutrition
+          info, and freshness data — built with accessible, mobile-optimised UI.
+        </p>
+        <div class="project-card__stack">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <div class="project-card__links">
+          <a href="https://sarthakpadwal.github.io/Ayurveda/" target="_blank" rel="noopener" class="card-link">Live Site
+            →</a>
+          <a href="https://github.com/SarthakPadwal/Ayurveda" target="_blank" rel="noopener" class="card-link">GitHub
+            →</a>
+        </div>
+      </article>
+
     </div>
 
     <div class="projects__more reveal">
       <a href="projects-more.html" class="btn btn--outline btn--sm">
         More projects
-        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
       </a>
     </div>
 
