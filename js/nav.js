@@ -34,7 +34,19 @@ function initNav() {
     });
   }
 
-  /* --- active-section highlighting --- */
+  /* --- active-section highlighting & instant section reveal on nav click --- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function () {
+      var href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      var target = document.querySelector(href);
+      if (!target) return;
+      target.querySelectorAll('.reveal').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    });
+  });
+
   var sections = document.querySelectorAll('main section[id]');
   var links = document.querySelectorAll('.nav__link');
   if ('IntersectionObserver' in window && sections.length) {

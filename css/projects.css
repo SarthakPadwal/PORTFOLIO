@@ -3,12 +3,12 @@
    ============================================================ */
 
 .projects {
-  padding: 100px 0;
+  padding: 72px 0 84px;
 }
 
 .projects__wrap {
   max-width: var(--container);
-  margin: 50px auto 0;
+  margin: 36px auto 0;
   padding: 0 28px;
 }
 
@@ -85,6 +85,7 @@
 }
 
 .project-feature__desc {
+  font-size: 0.9375rem;
   color: var(--text-muted);
   margin-bottom: 20px;
   max-width: 520px;
@@ -98,7 +99,7 @@
   position: relative;
   padding-left: 22px;
   margin-bottom: 9px;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
@@ -128,7 +129,7 @@
 }
 
 .project-feature__note {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   color: var(--text-faint);
   font-family: var(--font-mono);
 }
@@ -435,7 +436,7 @@
 
 .project-card__desc {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   margin-bottom: 18px;
   flex-grow: 1;
 }

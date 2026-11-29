@@ -8,14 +8,24 @@
         Hi, I'm <span class="hero__title-accent">Sarthak Padwal</span>
       </h1>
 
-      <p class="hero__role">Software&nbsp;Developer <span class="dot-sep">•</span> Flutter&nbsp;Developer <span
-          class="dot-sep">•</span> Full&nbsp;Stack&nbsp;Developer</p>
+      <p class="hero__role">
+        <span class="hero__role-line">Solution&nbsp;Architect <span class="dot-sep">•</span>
+          Product&nbsp;Developement</span>
+        <span class="hero__role-line">Project&nbsp;Execution <span class="dot-sep">•</span> Full&nbsp;Stack <span
+            class="dot-sep">•</span> Flutter</span>
+      </p>
 
       <p class="hero__desc">
-        I build production-grade, cross-platform mobile apps and backend systems — most notably
+        I turn ideas into technology-driven solutions.
+        I work at the intersection of Product Thinking, Solution Architecture, Project Execution, and Full Stack
+        Development.<br>
+
+        From shaping an idea and designing its system architecture to building, integrating, and implementing the
+        complete solution, I enjoy bringing technology products to life.<br>
+
+        I build production-grade, cross-platform mobile apps, websites and backend systems — most notably
         <strong>REFUEL</strong>, a live fuel &amp; EV charging station navigator covering 44,700+ stations
-        across India. Currently a Full Stack Developer Intern, shipping real APIs for real users.
-      </p>
+        across India.
 
       <div class="hero__cta">
         <a href="#projects" class="btn btn--primary">
@@ -37,7 +47,7 @@
           </svg>
           <span>GitHub</span>
         </a>
-        <a href="https://linkedin.com/in/sarthakpadwal" target="_blank" rel="noopener" class="social-link"
+        <a href="https://www.linkedin.com/in/sarthakpadwal/" target="_blank" rel="noopener noreferrer" class="social-link"
           aria-label="LinkedIn profile">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -62,37 +72,55 @@
           <span class="code-card__dot code-card__dot--red"></span>
           <span class="code-card__dot code-card__dot--yellow"></span>
           <span class="code-card__dot code-card__dot--green"></span>
-          <span class="code-card__filename">sarthak_padwal.dart</span>
+          <span class="code-card__filename">sarthak_padwal.&lt;sp/&gt;</span>
+          <button type="button" class="code-card__run-btn" id="codeRunBtn" aria-label="Run code">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>Run</span>
+          </button>
         </div>
-        <pre class="code-card__body"><code><span class="tok-kw">class</span> <span class="tok-class">Developer</span> {
+
+        <div class="code-card__stage">
+          <div class="code-card__code-view">
+            <pre class="code-card__body"><code><span class="tok-kw">class</span> <span class="tok-class">Developer</span> {
   <span class="tok-type">String</span> name = <span class="tok-str">'Sarthak Padwal'</span>;
-  <span class="tok-type">String</span> role = <span class="tok-str">'Full Stack · Flutter'</span>;
+  <span class="tok-type">String</span> role = <span class="tok-str">'· Solution Architecture · Full Stack '</span>;
   <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; stack = [
-    <span class="tok-str">'Flutter'</span>, <span class="tok-str">'Dart'</span>, <span class="tok-str">'PHP'</span>,
+    <span class="tok-str">'Flutter'</span>, <span class="tok-str">'Java'</span>, <span class="tok-str">'Python'</span>,
     <span class="tok-str">'MySQL'</span>, <span class="tok-str">'REST API'</span>,
   ];
   <span class="tok-type">bool</span> availableForWork = <span class="tok-kw">true</span>;
 
   <span class="tok-type">void</span> <span class="tok-fn">ship</span>() =&gt; <span class="tok-fn">print</span>(
-    <span class="tok-str">'Building REFUEL 🚀'</span>
+    <span class="tok-str">'Building somthing CRAZY 🚀'</span>
   );
 }<span class="code-card__cursor">&nbsp;</span></code></pre>
-        <div class="code-card__footer">
-          <span class="code-card__badge">Flutter</span>
-          <span class="code-card__badge">PHP</span>
-          <span class="code-card__badge">MySQL</span>
+            <div class="code-card__footer">
+              <span class="code-card__badge">Ideas</span>
+              <span class="code-card__badge">Excution</span>
+              <span class="code-card__badge">Buid</span>
+            </div>
+          </div>
+
+          <div class="code-card__photo-view" id="codePhotoView" aria-hidden="true">
+            <div class="code-card__photo-wrap">
+              <img src="assets/sarthak_profile.jpg" alt="Sarthak Padwal" class="code-card__photo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="code-card__photo-fallback" style="display:none;">
+                <span>SP</span>
+                <small>Save photo as assets/sarthak_profile.jpg</small>
+              </div>
+              <div class="code-card__photo-overlay">
+                <p class="code-card__photo-name">Sarthak Padwal</p>
+                <p class="code-card__photo-role">Solution Architect · Full Stack &amp; Flutter</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="code-card__glow" aria-hidden="true"></div>
     </div>
 
   </div>
-
-  <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
-    <span>Scroll</span>
-    <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 5v14M5 12l7 7 7-7" />
-    </svg>
-  </a>
 </section>

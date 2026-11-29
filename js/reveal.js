@@ -1,13 +1,11 @@
 /* ==========================================================
    REVEAL.JS
-   Fades + slides any element with class "reveal" into place the
-   first time it scrolls into view. Used by every section.
-   For grids (skills, projects, timeline) each child also gets a
-   small stagger delay via the --i CSS variable.
+   Scroll-triggered entrance animations with smooth stagger,
+   plus animated stat counters when the About card enters view.
    ========================================================== */
 
 function initReveal() {
-  var groups = document.querySelectorAll('.skill-group, .project-card, .timeline__item');
+  var groups = document.querySelectorAll('.skill-group, .project-card, .timeline__item, .stat, .contact__row');
   groups.forEach(function (el, i) {
     el.classList.add('reveal-stagger');
     el.style.setProperty('--i', i % 6);
@@ -30,9 +28,49 @@ function initReveal() {
         }
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
   );
   revealEls.forEach(function (el) { io.observe(el); });
+
+  /* --- Animated Stat Counters --- */
+  var statNums = document.querySelectorAll('.stat__num');
+  if (statNums.length) {
+    var statIo = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var raw = el.textContent.trim();
+          var match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+          if (!match) {
+            statIo.unobserve(el);
+            return;
+          }
+          var target = parseFloat(match[1]);
+          var suffix = match[2] || '';
+          var decimals = (match[1].split('.')[1] || '').length;
+          var duration = 1100;
+          var start = performance.now();
+
+          function tick(now) {
+            var progress = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var val = (target * eased).toFixed(decimals);
+            el.textContent = val + suffix;
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = raw;
+            }
+          }
+          requestAnimationFrame(tick);
+          statIo.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    statNums.forEach(function (el) { statIo.observe(el); });
+  }
 }
 
 document.addEventListener('partialsLoaded', initReveal);

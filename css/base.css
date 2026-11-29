@@ -56,13 +56,13 @@
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top:88px; }
+html{ scroll-behavior:smooth; scroll-padding-top:76px; }
 body{
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:var(--font-body);
-  font-size:16px;
+  font-size:15px;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   transition:background var(--transition), color var(--transition);
@@ -102,31 +102,59 @@ button{ font:inherit; cursor:pointer; border:none; background:none; color:inheri
 .bg-glow{
   position:fixed; z-index:-1; pointer-events:none; border-radius:50%;
   filter:blur(90px); opacity:0.28;
+  animation:ambientFloat 14s ease-in-out infinite alternate;
 }
 .bg-glow--amber{ width:520px; height:520px; background:var(--amber); top:-160px; right:-120px; }
-.bg-glow--teal{ width:460px; height:460px; background:var(--teal); bottom:10%; left:-160px; opacity:0.16; }
+.bg-glow--teal{ width:460px; height:460px; background:var(--teal); bottom:10%; left:-160px; opacity:0.16; animation-delay:-7s; }
+
+@keyframes ambientFloat{
+  0%{ transform:translate(0, 0) scale(1); }
+  100%{ transform:translate(24px, 18px) scale(1.06); }
+}
+
+/* Top Scroll Progress Indicator */
+.scroll-progress{
+  position:fixed; top:0; left:0; height:2px; width:0%; z-index:9999;
+  background:linear-gradient(90deg, var(--amber), var(--teal));
+  box-shadow:0 0 10px rgba(255,122,61,0.5);
+  pointer-events:none;
+  transition:width 0.1s linear;
+}
 
 /* ---------------------------------------------------------- */
 /* Reveal-on-scroll (shared by every section)                   */
 /* ---------------------------------------------------------- */
-.reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
-.reveal.is-visible{ opacity:1; transform:translateY(0); }
-.reveal--delay.is-visible{ transition-delay:0.12s; }
+.reveal{
+  opacity:0;
+  transform:translateY(26px) scale(0.985);
+  filter:blur(3px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change:opacity, transform, filter;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+.reveal--delay.is-visible{ transition-delay:0.14s; }
 
 /* Safeguard: Hero is above the fold, so it should never be trapped at opacity 0 */
 .hero .hero__content,
-.hero .hero__visual{ opacity:1; }
+.hero .hero__visual{ opacity:1; filter:none; }
 
 /* Staggered reveal for items inside a grid: apply .reveal plus
    this modifier, and JS sets --i on each child (see reveal.js) */
-.reveal-stagger.is-visible{ transition-delay:calc(var(--i, 0) * 90ms); }
+.reveal-stagger.is-visible{ transition-delay:calc(var(--i, 0) * 75ms); }
 
 /* ---------------------------------------------------------- */
 /* Section head (shared eyebrow + title used by every section)  */
 /* ---------------------------------------------------------- */
 .section-head{ max-width:var(--container); margin:0 auto; padding:0 28px; }
 .section-title{ font-size:clamp(2rem, 4vw, 2.75rem); }
-.section-sub{ margin-top:12px; color:var(--text-muted); font-size:1rem; max-width:520px; }
+.section-sub{ margin-top:12px; color:var(--text-muted); font-size:0.9375rem; max-width:520px; }
 
 @media (max-width:480px){
   .section-head{ padding-left:18px; padding-right:18px; }

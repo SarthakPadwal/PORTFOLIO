@@ -36,9 +36,14 @@
 
 .hero__role {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: clamp(0.64rem, 1.02vw, 0.82rem);
   color: var(--text-muted);
   margin-bottom: 20px;
+}
+
+.hero__role-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .dot-sep {
@@ -48,7 +53,7 @@
 .hero__desc {
   max-width: 520px;
   color: var(--text-muted);
-  font-size: 1.02rem;
+  font-size: 0.95rem;
   margin-bottom: 34px;
 }
 
@@ -140,15 +145,142 @@
 .code-card__filename {
   margin-left: 8px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--text-faint);
+}
+
+.code-card__run-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #160a04;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.code-card__run-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 6px 18px -4px rgba(255, 122, 61, 0.55);
+}
+
+.code-card__run-btn.is-active {
+  background: var(--surface-2);
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  box-shadow: none;
+}
+
+.code-card__stage {
+  position: relative;
+  min-height: 330px;
+}
+
+.code-card__code-view {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.code-card.is-running .code-card__code-view {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.code-card__photo-view {
+  position: absolute;
+  inset: 0;
+  padding: 14px;
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-card.is-running .code-card__photo-view {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.code-card__photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+}
+
+.code-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.code-card__photo-fallback {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.code-card__photo-fallback span {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.code-card__photo-fallback small {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.code-card__photo-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(to top, rgba(10, 14, 23, 0.92), rgba(10, 14, 23, 0.45) 60%, transparent);
+}
+
+.code-card__photo-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.code-card__photo-role {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--amber);
 }
 
 .code-card__body {
   margin: 0;
   padding: 22px 22px 10px;
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   line-height: 1.75;
   color: #c7d0e8;
   overflow-x: auto;
@@ -196,7 +328,7 @@
 
 .code-card__badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--surface-2);
@@ -214,7 +346,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   color: var(--text-faint);
   animation: bob 2.4s ease-in-out infinite;
 }
