@@ -3,159 +3,284 @@
    Loaded first. Every other CSS file depends on these variables.
    ============================================================ */
 
-:root{
+:root {
   /* ---- dark theme (default) ---- */
-  --bg:            #0a0e17;
-  --bg-soft:       #0d1220;
-  --surface:       #121829;
-  --surface-2:     #171f34;
-  --border:        #232c45;
-  --text:          #e9edf6;
-  --text-muted:    #93a0bd;
-  --text-faint:    #5c6890;
+  --bg: #0a0e17;
+  --bg-soft: #0d1220;
+  --surface: #121829;
+  --surface-2: #171f34;
+  --border: #232c45;
+  --text: #e9edf6;
+  --text-muted: #93a0bd;
+  --text-faint: #5c6890;
 
-  --amber:         #ff7a3d;
-  --amber-soft:    rgba(255,122,61,0.14);
-  --teal:          #2fd6c4;
-  --teal-soft:     rgba(47,214,196,0.14);
+  --amber: #ff7a3d;
+  --amber-soft: rgba(255, 122, 61, 0.14);
+  --teal: #2fd6c4;
+  --teal-soft: rgba(47, 214, 196, 0.14);
 
-  --code-bg:       #0c1120;
-  --code-kw:       #ff7a3d;
-  --code-type:     #2fd6c4;
-  --code-str:      #ffd166;
-  --code-class:    #8ecbff;
-  --code-fn:       #c9a7ff;
+  --code-bg: #0c1120;
+  --code-kw: #ff7a3d;
+  --code-type: #2fd6c4;
+  --code-str: #ffd166;
+  --code-class: #8ecbff;
+  --code-fn: #c9a7ff;
 
-  --font-display:  'Space Grotesk', sans-serif;
-  --font-body:     'Inter', sans-serif;
-  --font-mono:     'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
-  --container:     1180px;
-  --radius:        14px;
-  --radius-sm:     8px;
+  --container: 1180px;
+  --radius: 14px;
+  --radius-sm: 8px;
 
-  --shadow-lg:     0 20px 60px -20px rgba(0,0,0,0.6);
-  --transition:    0.35s cubic-bezier(.22,.61,.36,1);
+  --shadow-lg: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --transition: 0.35s cubic-bezier(.22, .61, .36, 1);
 }
 
-[data-theme="light"]{
-  --bg:            #f7f8fb;
-  --bg-soft:       #ffffff;
-  --surface:       #ffffff;
-  --surface-2:     #f0f2f8;
-  --border:        #e2e6f0;
-  --text:          #12172a;
-  --text-muted:    #545f7d;
-  --text-faint:    #8792ab;
+[data-theme="light"] {
+  --bg: #f7f8fb;
+  --bg-soft: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f2f8;
+  --border: #e2e6f0;
+  --text: #12172a;
+  --text-muted: #545f7d;
+  --text-faint: #8792ab;
 
-  --amber-soft:    rgba(255,122,61,0.10);
-  --teal-soft:     rgba(47,214,196,0.12);
+  --amber-soft: rgba(255, 122, 61, 0.10);
+  --teal-soft: rgba(47, 214, 196, 0.12);
 
-  --code-bg:       #10162a;
-  --shadow-lg:     0 20px 50px -24px rgba(20,25,50,0.25);
+  --code-bg: #10162a;
+  --shadow-lg: 0 20px 50px -24px rgba(20, 25, 50, 0.25);
 }
 
-*,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top:76px; }
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font-body);
-  font-size:15px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  transition:background var(--transition), color var(--transition);
-  overflow-x:hidden;
-}
-h1,h2,h3,h4{ font-family:var(--font-display); margin:0; line-height:1.1; }
-p{ margin:0; }
-a{ color:inherit; text-decoration:none; }
-ul{ list-style:none; margin:0; padding:0; }
-img{ max-width:100%; display:block; }
-button{ font:inherit; cursor:pointer; border:none; background:none; color:inherit; }
-::selection{ background:var(--amber); color:#0a0e17; }
-
-@media (prefers-reduced-motion: reduce){
-  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
-  html{ scroll-behavior:auto; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:4px; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
 
-.icon{ width:20px; height:20px; flex-shrink:0; }
-.icon--sm{ width:16px; height:16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--amber);
+  color: #0a0e17;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.icon--sm {
+  width: 16px;
+  height: 16px;
+}
 
 /* ---------------------------------------------------------- */
 /* Ambient background (fixed behind everything)                */
 /* ---------------------------------------------------------- */
-.bg-grid{
-  position:fixed; inset:0; z-index:-2; pointer-events:none;
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size:64px 64px;
-  opacity:0.35;
-  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  background-size: 64px 64px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
 }
-[data-theme="light"] .bg-grid{ opacity:0.5; }
-.bg-glow{
-  position:fixed; z-index:-1; pointer-events:none; border-radius:50%;
-  filter:blur(90px); opacity:0.28;
-  animation:ambientFloat 14s ease-in-out infinite alternate;
-}
-.bg-glow--amber{ width:520px; height:520px; background:var(--amber); top:-160px; right:-120px; }
-.bg-glow--teal{ width:460px; height:460px; background:var(--teal); bottom:10%; left:-160px; opacity:0.16; animation-delay:-7s; }
 
-@keyframes ambientFloat{
-  0%{ transform:translate(0, 0) scale(1); }
-  100%{ transform:translate(24px, 18px) scale(1.06); }
+[data-theme="light"] .bg-grid {
+  opacity: 0.5;
+}
+
+.bg-glow {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+  animation: ambientFloat 14s ease-in-out infinite alternate;
+}
+
+.bg-glow--amber {
+  width: 520px;
+  height: 520px;
+  background: var(--amber);
+  top: -160px;
+  right: -120px;
+}
+
+.bg-glow--teal {
+  width: 460px;
+  height: 460px;
+  background: var(--teal);
+  bottom: 10%;
+  left: -160px;
+  opacity: 0.16;
+  animation-delay: -7s;
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(24px, 18px) scale(1.06);
+  }
 }
 
 /* Top Scroll Progress Indicator */
-.scroll-progress{
-  position:fixed; top:0; left:0; height:2px; width:0%; z-index:9999;
-  background:linear-gradient(90deg, var(--amber), var(--teal));
-  box-shadow:0 0 10px rgba(255,122,61,0.5);
-  pointer-events:none;
-  transition:width 0.1s linear;
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  box-shadow: 0 0 10px rgba(255, 122, 61, 0.5);
+  pointer-events: none;
+  transition: width 0.1s linear;
 }
 
 /* ---------------------------------------------------------- */
 /* Reveal-on-scroll (shared by every section)                   */
 /* ---------------------------------------------------------- */
-.reveal{
-  opacity:0;
-  transform:translateY(26px) scale(0.985);
-  filter:blur(3px);
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  filter: blur(3px);
   transition:
     opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
     filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change:opacity, transform, filter;
+  will-change: opacity, transform, filter;
 }
-.reveal.is-visible{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  filter:blur(0);
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
-.reveal--delay.is-visible{ transition-delay:0.14s; }
+
+.reveal--delay.is-visible {
+  transition-delay: 0.14s;
+}
 
 /* Safeguard: Hero is above the fold, so it should never be trapped at opacity 0 */
 .hero .hero__content,
-.hero .hero__visual{ opacity:1; filter:none; }
+.hero .hero__visual {
+  opacity: 1;
+  filter: none;
+}
 
 /* Staggered reveal for items inside a grid: apply .reveal plus
    this modifier, and JS sets --i on each child (see reveal.js) */
-.reveal-stagger.is-visible{ transition-delay:calc(var(--i, 0) * 75ms); }
+.reveal-stagger.is-visible {
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
 
 /* ---------------------------------------------------------- */
 /* Section head (shared eyebrow + title used by every section)  */
 /* ---------------------------------------------------------- */
-.section-head{ max-width:var(--container); margin:0 auto; padding:0 28px; }
-.section-title{ font-size:clamp(2rem, 4vw, 2.75rem); }
-.section-sub{ margin-top:12px; color:var(--text-muted); font-size:0.9375rem; max-width:520px; }
+.section-head {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
 
-@media (max-width:480px){
-  .section-head{ padding-left:18px; padding-right:18px; }
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.section-sub {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  max-width: 520px;
+}
+
+@media (max-width:480px) {
+  .section-head {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
 }
