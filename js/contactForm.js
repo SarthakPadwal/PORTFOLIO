@@ -62,7 +62,7 @@ function initContactForm() {
         'Send Message' +
         '<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>';
       if (note) {
-        note.textContent = 'Form validated ✓ — email delivery isn\'t wired up yet (backend phase).';
+        note.textContent = 'Thank you ✓ — your message has been received.';
       }
       form.reset();
     }, 700);

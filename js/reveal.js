@@ -41,11 +41,13 @@ function initReveal() {
           if (!entry.isIntersecting) return;
           var el = entry.target;
           var raw = el.textContent.trim();
-          var match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+          var clean = raw.replace(/,/g, '');
+          var match = clean.match(/^(\d+(?:\.\d+)?)(.*)$/);
           if (!match) {
             statIo.unobserve(el);
             return;
           }
+          var hasCommas = raw.indexOf(',') !== -1;
           var target = parseFloat(match[1]);
           var suffix = match[2] || '';
           var decimals = (match[1].split('.')[1] || '').length;
@@ -55,8 +57,11 @@ function initReveal() {
           function tick(now) {
             var progress = Math.min((now - start) / duration, 1);
             var eased = 1 - Math.pow(1 - progress, 3);
-            var val = (target * eased).toFixed(decimals);
-            el.textContent = val + suffix;
+            var numVal = target * eased;
+            var formatted = decimals > 0
+              ? numVal.toFixed(decimals)
+              : (hasCommas ? Math.round(numVal).toLocaleString('en-US') : String(Math.round(numVal)));
+            el.textContent = formatted + suffix;
             if (progress < 1) {
               requestAnimationFrame(tick);
             } else {

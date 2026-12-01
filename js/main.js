@@ -1,7 +1,7 @@
 /* ==========================================================
    MAIN.JS
-   Loaded last. Handles footer year and the top scroll progress
-   indicator bar across the site.
+   Loaded last. Handles footer year, top scroll progress bar,
+   and dynamic mouse-following ambient spotlight.
    ========================================================== */
 
 function initFooterYear() {
@@ -27,7 +27,25 @@ function initScrollProgress() {
   window.addEventListener('scroll', update, { passive: true });
 }
 
+function initCursorGlow() {
+  var glow = document.getElementById('cursorGlow');
+  if (!glow) return;
+  var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (isTouch) return;
+
+  window.addEventListener('mousemove', function (e) {
+    glow.style.opacity = '1';
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', function () {
+    glow.style.opacity = '0';
+  });
+}
+
 document.addEventListener('partialsLoaded', function () {
   initFooterYear();
   initScrollProgress();
+  initCursorGlow();
 });

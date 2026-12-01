@@ -81,6 +81,7 @@
 
 .hero__visual {
   position: relative;
+  top: -10px;
   opacity: 1;
 }
 
@@ -182,6 +183,11 @@
 .code-card__stage {
   position: relative;
   min-height: 330px;
+  transition: min-height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.code-card.is-running .code-card__stage {
+  min-height: 490px;
 }
 
 .code-card__code-view {
@@ -197,7 +203,7 @@
 .code-card__photo-view {
   position: absolute;
   inset: 0;
-  padding: 14px;
+  padding: 8px;
   opacity: 0;
   transform: scale(1.04);
   pointer-events: none;
@@ -220,14 +226,14 @@
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--code-bg);
+  background: radial-gradient(circle at 50% 35%, #4b4e53 0%, #2a2d34 62%, #0c1120 100%);
 }
 
 .code-card__photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 10%;
   display: block;
 }
 

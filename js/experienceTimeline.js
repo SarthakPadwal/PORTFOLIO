@@ -1,76 +1,65 @@
 /* ==========================================================
    EXPERIENCETIMELINE.JS
-   Sequential timeline choreography:
-   1) Activates Verasys Limited marker & card first
-   2) Animates the inner vertical progress line down to SVTECHSHANT
-   3) Activates SVTECHSHANT marker & card when the line arrives
+   Smooth, non-freezing scroll-scrubbed timeline using GSAP
+   ScrollTrigger:
+   - Keeps both Experience cards open and unobstructed.
+   - As you scroll down from Verasys -> SVTECHSHANT, the inner
+     left gradient line smoothly draws top -> bottom and lights
+     up each marker & card.
+   - As you scroll up from SVTECHSHANT -> Verasys, it smoothly
+     reverses bottom -> top.
    ========================================================== */
 
 function initExperienceTimeline() {
   var timeline = document.getElementById('experienceTimeline');
   var progressLine = document.getElementById('timelineProgress');
   var items = document.querySelectorAll('.timeline__item');
-  if (!timeline || !items.length) return;
+  if (!timeline || !progressLine || !items.length) return;
 
-  var hasAnimated = false;
+  function updateMarkers(progress) {
+    var firstMarker = items[0] && items[0].querySelector('.timeline__marker');
+    var secondMarker = items[1] && items[1].querySelector('.timeline__marker');
 
-  function pulseMarker(item) {
-    var marker = item.querySelector('.timeline__marker');
-    if (!marker) return;
-    marker.style.transition = 'transform 0.5s cubic-bezier(.34,1.56,.64,1)';
-    marker.style.transform = 'scale(1.4)';
-    setTimeout(function () {
-      marker.style.transform = 'scale(1)';
-    }, 320);
-  }
+    if (items[0]) items[0].classList.add('is-animated');
+    if (firstMarker) firstMarker.classList.add('timeline__marker--active');
 
-  function runSequence() {
-    if (hasAnimated) return;
-    hasAnimated = true;
-
-    // Step 1: Verasys enters first
-    items[0].classList.add('is-visible', 'is-animated');
-    pulseMarker(items[0]);
-
-    // Step 2: Inner line flows from Verasys down to SVTECHSHANT
-    if (items.length > 1 && progressLine) {
-      setTimeout(function () {
-        var targetHeight = Math.max(0, items[1].offsetTop - items[0].offsetTop);
-        progressLine.style.height = targetHeight + 'px';
-      }, 280);
-
-      // Step 3: SVTECHSHANT animates in as the line arrives
-      setTimeout(function () {
-        items[1].classList.add('is-visible', 'is-animated');
-        pulseMarker(items[1]);
-      }, 950);
+    if (progress >= 0.45) {
+      if (items[1]) items[1].classList.add('is-animated');
+      if (secondMarker) secondMarker.classList.add('timeline__marker--active');
+    } else {
+      if (items[1]) items[1].classList.remove('is-animated');
+      if (secondMarker) secondMarker.classList.remove('timeline__marker--active');
     }
   }
 
-  if (!('IntersectionObserver' in window)) {
-    runSequence();
-    return;
-  }
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
 
-  var io = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          runSequence();
-          io.unobserve(entry.target);
+    gsap.fromTo(
+      progressLine,
+      { height: '0%' },
+      {
+        height: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timeline,
+          start: 'top 65%',
+          end: 'bottom 65%',
+          scrub: 0.45,
+          onUpdate: function (self) {
+            updateMarkers(self.progress);
+          }
         }
-      });
-    },
-    { threshold: 0.2 }
-  );
-  io.observe(timeline);
-
-  // Trigger immediately if user navigates directly via Experience link
-  document.querySelectorAll('a[href="#experience"]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      setTimeout(runSequence, 150);
+      }
+    );
+  } else {
+    progressLine.style.height = '100%';
+    items.forEach(function (item) {
+      item.classList.add('is-animated');
+      var m = item.querySelector('.timeline__marker');
+      if (m) m.classList.add('timeline__marker--active');
     });
-  });
+  }
 }
 
 document.addEventListener('partialsLoaded', initExperienceTimeline);
