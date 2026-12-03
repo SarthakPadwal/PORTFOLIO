@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Sarthak Padwal — Personal Profile &amp; Background</title>
+  <meta name="description" content="Personal profile, education, engineering journey, and certifications of Sarthak Padwal — Solution Architect, Full Stack & Flutter Developer.">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp-portfolio-theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/footer.css">
+
+  <style>
+    .about-page{
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 112px 28px 90px;
+    }
+    .about-page__back{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--amber);
+      font-family: var(--font-mono);
+      margin-bottom: 20px;
+      transition: transform var(--transition);
+    }
+    .about-page__back:hover{ transform: translateX(-4px); }
+    .about-page__title{
+      font-size: clamp(2.2rem, 4.2vw, 3.1rem);
+      margin-bottom: 14px;
+    }
+    .about-page__lead{
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      line-height: 1.7;
+      margin-bottom: 42px;
+    }
+
+    .about-page__grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .info-card{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .info-card:hover{
+      border-color: rgba(255, 122, 61, 0.3);
+      transform: translateY(-2px);
+    }
+    .info-card--full{
+      grid-column: 1 / -1;
+    }
+    .info-card__title{
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-card__title-accent{ color: var(--amber); }
+
+    .profile-list{
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .profile-row{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+    .profile-row:last-child{ border-bottom: none; padding-bottom: 0; }
+    .profile-row__label{
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-faint);
+      flex-shrink: 0;
+    }
+    .profile-row__val{
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+    }
+    .profile-links{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .edu-entry{
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .edu-entry:last-child{ margin-bottom: 0; }
+    .edu-entry::before{
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .edu-entry__grade{
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .edu-entry__title{
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .edu-entry__inst{
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .cert-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .cert-pill{
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .cert-pill:hover{
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .cert-pill__name{
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .cert-pill__org{
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      font-family: var(--font-mono);
+    }
+
+    .prose{
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+    .prose p{ margin-bottom: 14px; }
+    .prose p:last-child{ margin-bottom: 0; }
+    .prose strong{ color: var(--text); }
+
+    @media (max-width: 820px){
+      .about-page__grid{ grid-template-columns: 1fr; }
+      .about-page{ padding-left: 20px; padding-right: 20px; }
+      .info-card{ padding: 24px; }
+      .profile-row{ flex-direction: column; gap: 4px; }
+      .profile-row__val{ text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--amber" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--teal" aria-hidden="true"></div>
+
+  <!-- Header (matches main site navbar) -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html#top" class="nav__logo" aria-label="Sarthak Padwal — home">
+        <span class="nav__logo-bracket">&lt;</span>SP<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="../index.html#about" class="nav__link is-active">About</a>
+        <a href="../index.html#skills" class="nav__link">Skills</a>
+        <a href="../index.html#projects" class="nav__link">Projects</a>
+        <a href="../index.html#experience" class="nav__link">Experience</a>
+        <a href="../index.html#contact" class="nav__link">Contact Me</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode" aria-pressed="false">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="about-page">
+    <a href="../index.html#about" class="about-page__back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Portfolio
+    </a>
+
+    <h1 class="about-page__title">Personal Profile &amp; Engineering Journey</h1>
+    <p class="about-page__lead">
+      I'm <strong>Sarthak Padwal</strong> — a Computer Engineering builder, Solution Architect, and Full Stack &amp; Flutter Developer from Mumbai, focused on turning bold ideas into reliable, production-grade software.
+    </p>
+
+    <div class="about-page__grid">
+
+      <!-- 1. Personal Details Card -->
+      <div class="info-card">
+        <h2 class="info-card__title">
+          <span class="info-card__title-accent">01.</span> Personal Information
+        </h2>
+        <div class="profile-list">
+          <div class="profile-row">
+            <span class="profile-row__label">Full Name</span>
+            <span class="profile-row__val">Sarthak Padwal</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row__label">Focus</span>
+            <span class="profile-row__val">Solution Architecture · Full Stack · Flutter</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row__label">Location</span>
+            <span class="profile-row__val">Mumbai, Maharashtra, India</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row__label">Languages</span>
+            <span class="profile-row__val">English · Hindi · Marathi</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row__label">Email</span>
+            <span class="profile-row__val">sarthakpadwal111@gmail.com</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row__label">Phone</span>
+            <span class="profile-row__val">+91 95948 87222</span>
+          </div>
+        </div>
+        <div class="profile-links">
+          <a href="../resume.html" target="_blank" rel="noopener noreferrer" class="social-link social-link--resume">Resume</a>
+          <a href="https://www.linkedin.com/in/sarthakpadwal/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+          <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+        </div>
+      </div>
+
+      <!-- 2. Education & Academics -->
+      <div class="info-card">
+        <h2 class="info-card__title">
+          <span class="info-card__title-accent">02.</span> Education &amp; Academics
+        </h2>
+        <div class="edu-entry">
+          <div class="edu-entry__grade">Pursuing · Direct Second Year (DSE)</div>
+          <div class="edu-entry__title">B.Tech in Computer Engineering</div>
+          <div class="edu-entry__inst">Vasantdada Patil Pratishthan's College of Engineering and Visual Arts (VPPCOEVA), Mumbai</div>
+        </div>
+        <div class="edu-entry">
+          <div class="edu-entry__grade">2023 – 2026 · Completed</div>
+          <div class="edu-entry__title">Diploma in Computer Engineering</div>
+          <div class="edu-entry__inst">Government Polytechnic Mumbai</div>
+        </div>
+        <div class="edu-entry">
+          <div class="edu-entry__grade">2023 · Completed</div>
+          <div class="edu-entry__title">Secondary School Certificate (Class X)</div>
+          <div class="edu-entry__inst">Dr. Antonio da Silva Technical High School, Mumbai</div>
+        </div>
+      </div>
+
+      <!-- 3. How I Build & Leadership -->
+      <div class="info-card info-card--full">
+        <h2 class="info-card__title">
+          <span class="info-card__title-accent">03.</span> Leadership &amp; How I Build
+        </h2>
+        <div class="prose">
+          <p>
+            I learn technology by shipping real products. Rather than stopping at classroom exercises, I work across the complete product lifecycle — from shaping the initial idea and designing scalable system architecture to writing mobile/web interfaces, backend services, and testing in the field.
+          </p>
+          <p>
+            As Founder of <strong>REFUEL</strong>, I built a live cross-platform fuel &amp; EV charging navigator mapping 44,700+ stations across India with a custom GPS crowd-intelligence engine. As <strong>Team Lead</strong> on <strong>DocIntel</strong>, I lead the architecture of AI-powered OCR and semantic document extraction pipelines.
+          </p>
+          <p>
+            Professionally, my industry internships at <strong>SVTECHSHANT Pvt. Ltd.</strong> (building emergency response Fire Brigade GPS telematics) and <strong>Verasys Limited</strong> (supporting enterprise Digital Signature Certificate &amp; eSign environments) taught me how to deliver dependable software under real-world client requirements.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Certifications -->
+      <div class="info-card info-card--full">
+        <h2 class="info-card__title">
+          <span class="info-card__title-accent">04.</span> Industry Certifications &amp; Virtual Internships
+        </h2>
+        <div class="cert-grid">
+          <div class="cert-pill">
+            <span class="cert-pill__name">Introduction to Python</span>
+            <span class="cert-pill__org">Infosys Certified</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-pill__name">Fundamentals of AI &amp; ML</span>
+            <span class="cert-pill__org">Infosys Certified</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-pill__name">Data Analytics Virtual Internship</span>
+            <span class="cert-pill__org">Deloitte / Forage</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-pill__name">Developer &amp; Technology Virtual Internship</span>
+            <span class="cert-pill__org">Accenture / Forage</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 36px;">
+      <a href="../index.html#contact" class="btn btn--primary">
+        Let's Connect &amp; Collaborate
+        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="../index.html#top" class="nav__logo"><span class="nav__logo-bracket">&lt;</span>SP<span class="nav__logo-bracket">/&gt;</span></a>
+        <p class="footer__tag">Full Stack &amp; Flutter Developer, building from Mumbai.</p>
+      </div>
+
+      <nav class="footer__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact Me</a>
+      </nav>
+
+      <div class="footer__social">
+        <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.4 7.86 10.94.57.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.27 5.67.42.36.78 1.08.78 2.17v3.22c0 .3.21.66.8.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sarthakpadwal/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sarthakpadwal111@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Sarthak Padwal. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.dispatchEvent(new Event('partialsLoaded'));
+    });
+  </script>
+</body>
+</html>
