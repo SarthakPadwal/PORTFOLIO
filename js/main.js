@@ -44,8 +44,22 @@ function initCursorGlow() {
   });
 }
 
+function initHashScroll() {
+  var hash = window.location.hash;
+  if (!hash || hash === '#') return;
+  setTimeout(function () {
+    var target = document.querySelector(hash);
+    if (!target) return;
+    target.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('is-visible');
+    });
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1350);
+}
+
 document.addEventListener('partialsLoaded', function () {
   initFooterYear();
   initScrollProgress();
   initCursorGlow();
+  initHashScroll();
 });

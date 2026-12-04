@@ -1,57 +1,16 @@
-# Sarthak Padwal
+# Sarthak Padwal — Personal Portfolio
 
-> **Software Developer · Flutter Developer · Full Stack Developer**  
-> Mumbai, Maharashtra, India
+A modern, interactive personal portfolio website for **Sarthak Padwal** (*Solution Architect · Full Stack & Flutter Developer*), built to showcase real-world engineering work, leadership roles, and industry experience.
 
-Passionate Computer Engineering professional and Full Stack Developer with hands-on experience architecting and shipping production-grade mobile applications, high-throughput REST APIs, GPS telematics systems, and AI-powered document intelligence solutions.
+## What This Website Covers
 
----
-
-## 🚀 Key Highlights & Projects
-
-- **REFUEL — Smart Fuel & EV Charging Station Navigator** *(Founder & Developer)*
-  - Cross-platform navigation app covering **44,700+** petrol, diesel, CNG, and EV stations across India.
-  - Custom real-time GPS crowd intelligence engine calculating live queue dwell times.
-  - Built and deployed 33 production-tested REST API endpoints.
-
-- **DocIntel — Intelligent Document Analysis Platform** *(Team Lead)*
-  - End-to-end intelligent document processing system for automated OCR extraction, semantic vector search, and structured insights from enterprise PDFs and records.
-  - High-throughput asynchronous backend pipeline with structured entity recognition.
-
-- **Fleet Tracker Pro — Emergency Response Telematics**
-  - Mission-critical GPS fleet tracking and telematics system built for Mumbai Fire Brigade operations, enabling live vehicle tracking and incident routing.
-
-- **Expense Tracker CLI**
-  - Personal finance analytical tool utilizing Pandas for data ledger management and Matplotlib for financial visualization.
-
-- **Ayurveda E-Health**
-  - Fully responsive, accessible digital knowledgebase cataloging medicinal plants, health benefits, and herbal wellness.
+- **Home & Interactive Intro** — Overview of core focus areas with an interactive code-to-portrait preview.
+- **About Me** — Executive summary, key milestones, education, certifications, and engineering philosophy.
+- **Technical Skills** — Languages, mobile development, backend APIs, databases, web technologies, and platforms.
+- **Featured Projects** — Auto-cycling showcase of **REFUEL** *(Founder)* and **DocIntel** *(Team Lead)*, alongside **Fleet Tracker Pro**, **Expense Tracker CLI**, and **Ayurveda E-Health**.
+- **Experience** — Scroll-animated timeline covering industry internships at **Verasys Limited** and **SVTECHSHANT Pvt. Ltd.**
+- **Resume & Contact** — Built-in resume viewer and direct contact channels (Gmail, Phone, WhatsApp, LinkedIn, and GitHub).
 
 ---
 
-## 🎓 Education & Background
-
-- **B.Tech in Computer Engineering** — Vasantdada Patil Pratishthan's College of Engineering (VPPCOEVA), Mumbai
-- **Diploma in Computer Engineering (90.90%)** — Government Polytechnic Mumbai
-- **Secondary School Certificate (88.00%)** — Dr. Antonio da Silva Technical High School, Mumbai
-
----
-
-## 🏆 Certifications
-
-- **Introduction to Python** — Infosys Certified
-- **Fundamentals of AI & ML** — Infosys Certified
-- **Data Analytics Virtual Internship** — Deloitte / Forage
-- **Developer & Technology Virtual Internship** — Accenture / Forage
-
----
-
-## 📬 Contact & Connect
-
-- **Email:** [sarthakpadwal111@gmail.com](mailto:sarthakpadwal111@gmail.com)
-- **Phone / WhatsApp:** [+91 95948 87222](tel:+919594887222) / [WhatsApp](https://wa.me/919594887222)
-- **LinkedIn:** [linkedin.com/in/sarthakpadwal](https://linkedin.com/in/sarthakpadwal)
-- **GitHub:** [github.com/SarthakPadwal](https://github.com/SarthakPadwal)
-
----
 *© 2026 Sarthak Padwal. All rights reserved.*
