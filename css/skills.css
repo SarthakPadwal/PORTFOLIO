@@ -1,47 +1,135 @@
 /* ============================================================
-   SKILLS.CSS — skills section only
+   SKILLS.CSS — executive pillars + structured capabilities grid
    ============================================================ */
 
 .skills {
   padding: 72px 0 84px;
 }
 
+/* --- Top 3 Executive Pillars --- */
+.skill-pillars {
+  max-width: var(--container);
+  margin: 34px auto 0;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 24px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(47, 214, 196, 0.35);
+  box-shadow: var(--shadow-lg);
+}
+
+.pillar-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-soft);
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+
+.pillar-card__icon--amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.pillar-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pillar-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.pillar-card__desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* --- Categorized Technical & Strategy Grid --- */
 .skills__wrap {
   max-width: var(--container);
-  margin: 36px auto 0;
+  margin: 24px auto 0;
   padding: 0 28px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  gap: 22px;
 }
 
 .skill-group {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px 26px 22px;
-  transition: border-color var(--transition), transform var(--transition);
+  padding: 24px 24px 22px;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .skill-group:hover {
   border-color: var(--text-faint);
   transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.skill-group--featured {
+  border-color: rgba(255, 122, 61, 0.28);
+}
+
+.skill-group--full {
+  grid-column: 1 / -1;
+}
+
+.skill-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .skill-group__title {
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-faint);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-bottom: 16px;
   font-family: var(--font-mono);
+}
+
+.skill-group__badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 600;
 }
 
 .skill-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
 }
 
 .skill-chip {
@@ -76,10 +164,43 @@
   border-radius: 999px;
 }
 
-@media (max-width:800px) {
+@media (max-width: 980px) {
+  .skill-pillars {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 800px) {
+  .skills {
+    padding: 60px 0 72px;
+  }
+
+  .skill-pillars,
+  .skills__wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
   .skills__wrap {
     grid-template-columns: 1fr;
-    padding-left: 18px;
-    padding-right: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills {
+    padding: 52px 0 64px;
+  }
+
+  .skill-pillars,
+  .skills__wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 16px;
+  }
+
+  .pillar-card,
+  .skill-group {
+    padding: 20px 18px 18px;
   }
 }

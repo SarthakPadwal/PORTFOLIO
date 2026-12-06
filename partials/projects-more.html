@@ -198,11 +198,14 @@
     }
 
     @media (max-width: 768px) {
-      .archive-card {
-        padding: 26px;
+      .archive-header {
+        padding: 98px 20px 28px;
       }
 
-      .archive-header,
+      .archive-card {
+        padding: 24px;
+      }
+
       .archive-list {
         padding-left: 20px;
         padding-right: 20px;
@@ -210,6 +213,26 @@
 
       .archive-card__title {
         font-size: 1.35rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .archive-header {
+        padding: 92px 16px 24px;
+      }
+
+      .archive-list {
+        padding-left: 16px;
+        padding-right: 16px;
+        gap: 24px;
+      }
+
+      .archive-card {
+        padding: 20px 16px;
+      }
+
+      .archive-card__features {
+        grid-template-columns: 1fr;
       }
     }
   </style>

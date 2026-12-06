@@ -60,13 +60,17 @@
   color: #160a04;
 }
 
+[data-theme="light"] .btn--primary {
+  color: #ffffff;
+}
+
 .btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -12px var(--amber-soft);
+  box-shadow: 0 14px 30px -10px rgba(255, 122, 61, 0.45);
 }
 
 .btn--ghost {
-  background: transparent;
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
 }
@@ -78,7 +82,7 @@
 }
 
 .btn--outline {
-  background: transparent;
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
 }
@@ -86,6 +90,7 @@
 .btn--outline:hover {
   border-color: var(--teal);
   color: var(--teal);
+  background: var(--teal-soft);
   transform: translateY(-2px);
 }
 
@@ -125,6 +130,10 @@
   background: var(--amber);
   color: #160a04;
   font-weight: 600;
+}
+
+[data-theme="light"] .tag--solid {
+  color: #ffffff;
 }
 
 /* ---------- Social link pill (hero + contact + footer share this) ---------- */

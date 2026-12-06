@@ -44,9 +44,28 @@ function initCursorGlow() {
   });
 }
 
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
 function initHashScroll() {
+  var navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+  var isReload = navEntries.length && navEntries[0].type === 'reload';
+
+  if (isReload) {
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+    return;
+  }
+
   var hash = window.location.hash;
-  if (!hash || hash === '#') return;
+  if (!hash || hash === '#') {
+    window.scrollTo(0, 0);
+    return;
+  }
+
   setTimeout(function () {
     var target = document.querySelector(hash);
     if (!target) return;

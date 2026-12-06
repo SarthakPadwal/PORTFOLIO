@@ -27,8 +27,12 @@
 
 .terminal-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(255, 122, 61, 0.35);
+  border-color: rgba(255, 122, 61, 0.4);
   box-shadow: 0 26px 65px -20px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="light"] .terminal-card:hover {
+  box-shadow: 0 24px 50px -18px rgba(15, 23, 42, 0.16);
 }
 
 .terminal-card__bar {
@@ -65,8 +69,15 @@
 }
 
 @keyframes termFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .terminal-card__title {
@@ -96,7 +107,7 @@
 }
 
 .stat:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface-2);
 }
 
 .stat:nth-child(2n) {
@@ -146,20 +157,40 @@
   margin: 26px 0 30px;
 }
 
+@media (max-width: 1180px) {
+  .about__grid {
+    gap: 40px;
+  }
+}
+
 @media (max-width: 980px) {
+  .about {
+    padding: 60px 0 72px;
+  }
+
   .about__grid {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 36px;
   }
 
   .about__visual {
-    max-width: 420px;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 480px) {
+  .about {
+    padding: 52px 0 64px;
+  }
+
   .about__grid {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .terminal-card__body {
+    padding: 28px 20px 22px;
   }
 }

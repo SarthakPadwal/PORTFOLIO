@@ -177,21 +177,27 @@
   gap: 8px;
 }
 
+@media (max-width: 980px) {
+  .experience {
+    padding: 60px 0 72px;
+  }
+}
+
 @media (max-width: 600px) {
   .timeline {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .timeline__track-standby {
-    left: 24px;
+    left: 22px;
   }
 
   .timeline__item {
-    padding-left: 34px;
+    padding-left: 32px;
   }
 
   .timeline__card {
-    padding: 20px;
+    padding: 20px 16px;
   }
 }

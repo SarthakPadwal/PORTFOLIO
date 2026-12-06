@@ -315,8 +315,7 @@
       }
 
       .about-page {
-        padding-left: 20px;
-        padding-right: 20px;
+        padding: 98px 20px 72px;
       }
 
       .info-card {
@@ -330,6 +329,29 @@
 
       .profile-row__val {
         text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .achievement-body {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-page {
+        padding: 92px 16px 60px;
+      }
+
+      .info-card {
+        padding: 20px 16px;
+      }
+
+      .achievement-banner img {
+        max-height: 260px;
+      }
+
+      .cert-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
