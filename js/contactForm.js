@@ -1,17 +1,15 @@
 /* ==========================================================
    CONTACTFORM.JS
-   Frontend-only validation for the contact form. This does NOT
-   send an email yet — that requires a backend (PHP + PHPMailer
-   or similar), which is a later build phase. For now it just
-   checks the fields make sense and shows a friendly success
-   state so the UI is fully testable on its own.
+   Validates fields and submits the contact form directly to
+   Web3Forms (delivering straight to sarthakpadwal111@gmail.com)
+   with inline loading, success, and error feedback.
    ========================================================== */
 
 function initContactForm() {
   var form = document.getElementById('contactForm');
   var note = document.getElementById('contactFormNote');
   var submitBtn = document.getElementById('contactSubmit');
-  if (!form) return;
+  if (!form || !submitBtn) return;
 
   var rules = {
     'cf-name': function (v) { return v.trim().length >= 2 || 'Please enter your name.'; },
@@ -42,7 +40,9 @@ function initContactForm() {
     }
   });
 
-  form.addEventListener('submit', function (e) {
+  var defaultBtnHTML = submitBtn.innerHTML;
+
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
 
     var allValid = Object.keys(rules)
@@ -53,19 +53,53 @@ function initContactForm() {
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
+    if (note) {
+      note.textContent = '';
+      note.classList.remove('is-success', 'is-error');
+    }
 
-    /* Simulated delay — swap this block for a real fetch() to a
-       backend endpoint once the backend phase is built. */
-    setTimeout(function () {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML =
-        'Send Message' +
-        '<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>';
-      if (note) {
-        note.textContent = 'Thank you ✓ — your message has been received.';
+    try {
+      var formData = new FormData(form);
+      var payload = {};
+      formData.forEach(function (value, key) {
+        payload[key] = value;
+      });
+      var emailInput = document.getElementById('cf-email');
+      if (emailInput && emailInput.value) {
+        payload.replyto = emailInput.value.trim();
       }
-      form.reset();
-    }, 700);
+
+      var response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      var data = await response.json();
+
+      if (response.ok && data.success) {
+        if (note) {
+          note.textContent = 'Message sent ✓ — thank you! I\'ll get back to you soon.';
+          note.classList.add('is-success');
+        }
+        form.reset();
+      } else {
+        if (note) {
+          note.textContent = data.message || 'Could not send message. Please try again or email sarthakpadwal111@gmail.com.';
+          note.classList.add('is-error');
+        }
+      }
+    } catch (err) {
+      if (note) {
+        note.textContent = 'Network error. Please check your connection or email sarthakpadwal111@gmail.com.';
+        note.classList.add('is-error');
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = defaultBtnHTML;
+    }
   });
 }
 

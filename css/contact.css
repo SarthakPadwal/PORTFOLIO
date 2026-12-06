@@ -107,10 +107,21 @@ a.contact__row:hover {
 
 .contact__form-note {
   margin-top: 16px;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--text-faint);
   font-family: var(--font-mono);
   text-align: center;
+  min-height: 1.2em;
+}
+
+.contact__form-note.is-success {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.contact__form-note.is-error {
+  color: #ff6b6b;
+  font-weight: 500;
 }
 
 @media (max-width:1180px) {

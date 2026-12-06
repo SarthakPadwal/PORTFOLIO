@@ -90,7 +90,11 @@
       </div>
     </div>
 
-    <form class="contact__form reveal reveal--delay" id="contactForm" novalidate>
+    <form class="contact__form reveal reveal--delay" id="contactForm" action="https://api.web3forms.com/submit"
+      method="POST" novalidate>
+      <input type="hidden" name="access_key" value="b815b34f-e75a-497a-836d-93720dff6606">
+      <input type="hidden" name="from_name" value="Sarthak Padwal Portfolio">
+      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
       <div class="form-row">
         <div class="field">
           <label for="cf-name">Your Name</label>
