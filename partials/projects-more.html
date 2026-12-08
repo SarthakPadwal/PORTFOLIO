@@ -84,8 +84,23 @@
     }
 
     .archive-card:hover {
-      border-color: var(--text-faint);
-      transform: translateY(-2px);
+      border-color: rgba(255, 122, 61, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .archive-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber), var(--teal), transparent);
+      transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .archive-card:hover::after {
+      left: 100%;
     }
 
     .archive-card--latest {
@@ -330,16 +345,18 @@
           <span class="tag">PyMuPDF</span>
           <span class="tag">NLP / OCR</span>
           <span class="tag">Vector Database</span>
-          <span class="tag">Docker</span>
           <span class="tag">REST API</span>
         </div>
         <div class="archive-card__footer">
           <div class="archive-card__links">
-            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
-              View on GitHub
+            <a href="https://sarthakpadwal.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+              Live Site
               <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M7 17 17 7M7 7h10v10" />
               </svg>
+            </a>
+            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+              GitHub Code
             </a>
           </div>
           <span class="archive-card__note">Team Lead · AI Document Intelligence</span>
@@ -383,12 +400,16 @@
         </div>
         <div class="archive-card__footer">
           <div class="archive-card__links">
-            <a href="https://sarthakpadwal.github.io/REFUEL_Website/" target="_blank" rel="noopener"
+            <a href="https://sarthakpadwal.github.io/REFUEL_Website/" target="_blank" rel="noopener noreferrer"
               class="btn btn--primary btn--sm">
-              Visit Live Website
+              Live Site
               <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M7 17 17 7M7 7h10v10" />
               </svg>
+            </a>
+            <a href="https://github.com/SarthakPadwal/REFUEL_Website" target="_blank" rel="noopener noreferrer"
+              class="btn btn--ghost btn--sm">
+              GitHub Code
             </a>
           </div>
           <span class="archive-card__note">Preparing for Google Play Store release</span>
@@ -427,8 +448,12 @@
           <span class="tag">GPS Telematics</span>
         </div>
         <div class="archive-card__footer">
-          <span class="archive-card__note">Government-linked project — details kept high-level for
-            confidentiality.</span>
+          <div class="archive-card__links">
+            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+              GitHub Code
+            </a>
+          </div>
+          <span class="archive-card__note">Emergency Response GPS Telematics</span>
         </div>
       </article>
 
@@ -463,8 +488,15 @@
         </div>
         <div class="archive-card__footer">
           <div class="archive-card__links">
-            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener" class="card-link">GitHub
-              Repository →</a>
+            <a href="https://sarthakpadwal.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+              Live Site
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://github.com/SarthakPadwal" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+              GitHub Code
+            </a>
           </div>
           <span class="archive-card__note">Open Source CLI Tool</span>
         </div>
@@ -484,13 +516,14 @@
           </div>
         </div>
         <p class="archive-card__desc">
-          A fully responsive web application detailing Ayurvedic medicinal herbs, preparation guidelines, therapeutic
-          properties, and freshness indicators. Designed with accessible mobile-first UX and fast client-side filtering.
+          My very first web project — <strong>100% raw-coded from scratch</strong> (not vibe-coded) using pure HTML5,
+          CSS3, and JavaScript, which gives it a clean, basic static foundation. Showcases Ayurvedic medicinal herbs,
+          preparation details, and therapeutic benefits with responsive mobile-friendly design.
         </p>
         <ul class="archive-card__features">
-          <li>Extensive catalog of traditional healing plants with scientific classifications and benefits</li>
-          <li>Fast client-side search and categorization by ailment and therapeutic use</li>
-          <li>Accessible semantic HTML5 layout tested for screen readers and touch devices</li>
+          <li>Built completely manually from scratch as my first hands-on frontend project</li>
+          <li>Catalog of traditional healing plants with classifications and therapeutic uses</li>
+          <li>Clean, lightweight static HTML5/CSS3 layout with accessible mobile responsiveness</li>
         </ul>
         <div class="archive-card__stack">
           <span class="tag">HTML5</span>
@@ -500,12 +533,19 @@
         </div>
         <div class="archive-card__footer">
           <div class="archive-card__links">
-            <a href="https://sarthakpadwal.github.io/Ayurveda/" target="_blank" rel="noopener" class="card-link">Live
-              Site →</a>
-            <a href="https://github.com/SarthakPadwal/Ayurveda" target="_blank" rel="noopener" class="card-link">GitHub
-              Repo →</a>
+            <a href="https://sarthakpadwal.github.io/Ayurveda/" target="_blank" rel="noopener noreferrer"
+              class="btn btn--primary btn--sm">
+              Live Site
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://github.com/SarthakPadwal/Ayurveda" target="_blank" rel="noopener noreferrer"
+              class="btn btn--ghost btn--sm">
+              GitHub Code
+            </a>
           </div>
-          <span class="archive-card__note">Live on GitHub Pages</span>
+          <span class="archive-card__note">Raw-Coded First Project · Live on GitHub Pages</span>
         </div>
       </article>
 
@@ -557,11 +597,60 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="../js/theme.js"></script>
   <script src="../js/nav.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       document.dispatchEvent(new Event('partialsLoaded'));
+
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.archive-header > *', {
+          y: 22,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        document.querySelectorAll('.archive-card').forEach(function (card) {
+          gsap.from(card, {
+            y: 36,
+            scale: 0.975,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              once: true
+            }
+          });
+
+          var tags = card.querySelectorAll('.archive-card__stack .tag');
+          if (tags.length) {
+            gsap.from(tags, {
+              y: 10,
+              opacity: 0,
+              scale: 0.9,
+              duration: 0.4,
+              stagger: 0.04,
+              ease: 'back.out(1.6)',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 82%',
+                once: true
+              }
+            });
+          }
+        });
+      }
     });
   </script>
 </body>
