@@ -5,11 +5,11 @@ A modern, interactive personal portfolio website for **Sarthak Padwal** (*Soluti
 ## What This Website Covers
 
 - **Home & Interactive Intro** — Overview of core focus areas with an interactive code-to-portrait preview.
-- **About Me** — Executive summary, key milestones, education, certifications, and engineering philosophy.
-- **Technical Skills** — Languages, mobile development, backend APIs, databases, web technologies, and platforms.
+- **About Me & Achievements** — Executive summary, personal profile, education, certifications, hackathon recognition, and engineering philosophy.
+- **Skills & Capabilities** — Solution Architecture, Product & Project Execution, Vibe Coding, technical stack, and soft skills.
 - **Featured Projects** — Auto-cycling showcase of **REFUEL** *(Founder)* and **DocIntel** *(Team Lead)*, alongside **Fleet Tracker Pro**, **Expense Tracker CLI**, and **Ayurveda E-Health**.
 - **Experience** — Scroll-animated timeline covering industry internships at **Verasys Limited** and **SVTECHSHANT Pvt. Ltd.**
-- **Resume & Contact** — Built-in resume viewer and direct contact channels (Gmail, Phone, WhatsApp, LinkedIn, and GitHub).
+- **Resume & Live Contact** — Built-in resume viewer, direct contact channels (Gmail, Phone, WhatsApp, LinkedIn, and GitHub), and a live **Web3Forms-powered contact form** for direct message delivery.
 
 ---
 
