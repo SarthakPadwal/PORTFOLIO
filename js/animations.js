@@ -121,21 +121,56 @@ function initGsapScrollAnimations() {
       ease: 'sine.inOut'
     });
 
-    // Staggered skill-chip ripple inside each skill group
-    document.querySelectorAll('.skill-group').forEach(function (group) {
-      var chips = group.querySelectorAll('.skill-chip');
-      if (!chips.length) return;
-      gsap.from(chips, {
-        y: 12,
+    // Crazy-smooth 3D spring entrance for Skills pillars
+    var pillars = document.querySelectorAll('.pillar-card');
+    if (pillars.length) {
+      gsap.from(pillars, {
+        y: 34,
+        scale: 0.92,
+        rotateX: 10,
         opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'back.out(1.4)',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.skill-pillars',
+          start: 'top 86%',
+          once: true
+        }
+      });
+    }
+
+    // Staggered skill-group entrance + elastic chip wave inside each group
+    document.querySelectorAll('.skill-group').forEach(function (group, idx) {
+      gsap.from(group, {
+        y: 26,
         scale: 0.96,
-        duration: 0.45,
-        stagger: 0.035,
-        ease: 'power2.out',
+        opacity: 0,
+        duration: 0.55,
+        delay: (idx % 2) * 0.08,
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: group,
           start: 'top 88%',
+          once: true
+        }
+      });
+
+      var chips = group.querySelectorAll('.skill-chip');
+      if (!chips.length) return;
+      gsap.from(chips, {
+        y: 16,
+        opacity: 0,
+        scale: 0.86,
+        duration: 0.5,
+        stagger: 0.045,
+        ease: 'back.out(1.7)',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: group,
+          start: 'top 86%',
           once: true
         }
       });
