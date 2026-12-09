@@ -33,15 +33,53 @@
 }
 
 .nav__logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: 0.5px;
+  font-size: 1.24rem;
+  letter-spacing: 1px;
   color: var(--text);
+  padding: 2px 0;
+  transition: opacity 0.25s ease;
+}
+
+.nav__logo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav__logo:hover::after {
+  transform: scaleX(1);
 }
 
 .nav__logo-bracket {
   color: var(--amber);
+  font-weight: 700;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.nav__logo-bracket:last-child {
+  color: var(--teal);
+}
+
+.nav__logo:hover .nav__logo-bracket:first-child {
+  transform: translateX(-2px);
+}
+
+.nav__logo:hover .nav__logo-bracket:last-child {
+  transform: translateX(2px);
 }
 
 .nav__links {

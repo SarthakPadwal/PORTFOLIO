@@ -24,6 +24,8 @@ function runOpeningSequence() {
 
   var preloader = document.getElementById('preloader');
   var logo = preloader ? preloader.querySelector('.preloader__logo') : null;
+  var closeBracket = preloader ? preloader.querySelector('.preloader__bracket--close') : null;
+  var spCore = preloader ? preloader.querySelector('.preloader__sp') : null;
   var nameEl = preloader ? preloader.querySelector('.preloader__name') : null;
   var bar = preloader ? preloader.querySelector('.preloader__bar') : null;
   var fill = document.getElementById('preloaderFill');
@@ -43,18 +45,36 @@ function runOpeningSequence() {
         }
       });
 
+      // Step 1: Closing bracket shifts to teal-blue & SP glows blue-teal
+      if (closeBracket) {
+        introTl.to(closeBracket, {
+          color: '#2fd6c4',
+          duration: 0.45,
+          delay: 0.2,
+          ease: 'power2.out'
+        });
+      }
+      if (spCore) {
+        introTl.to(spCore, {
+          textShadow: '0 0 28px rgba(47, 214, 196, 0.55)',
+          duration: 0.4,
+          ease: 'power2.out'
+        }, '<');
+      }
+
+      // Step 2: Fade subtitle & bar, then zoom <SP/> bigger into the Home screen
       introTl
         .to([nameEl, bar], {
           opacity: 0,
           y: 8,
           duration: 0.28,
-          delay: 0.55,
+          delay: 0.15,
           ease: 'power2.in'
         })
         .to(logo, {
           scale: 5.5,
           opacity: 0,
-          duration: 0.7,
+          duration: 0.72,
           ease: 'power3.inOut'
         }, '-=0.1')
         .to(preloader, {
@@ -64,7 +84,7 @@ function runOpeningSequence() {
           onStart: function () {
             animateHeroEntrance();
           }
-        }, '-=0.4');
+        }, '-=0.42');
 
       initGsapScrollAnimations();
       return;
